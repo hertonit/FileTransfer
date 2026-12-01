@@ -7,4 +7,3 @@
   "dependencies": { "@phosphor-icons/web": "^2.1.2" },
   "devDependencies": { "vite": "^7.3.1" }
 }
-
