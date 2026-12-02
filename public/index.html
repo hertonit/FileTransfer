@@ -1,53 +1,109 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <title>FileTransfer</title>
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="shell brand">
-        <span class="brand-icon"><i class="ph ph-arrows-left-right" aria-hidden="true"></i></span>
-        <span>FileTransfer</span>
-      </div>
-    </header>
-    <main class="shell">
-      <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">获取文件</h1>
-        <p>选择一种方式，粘贴链接即可开始。</p>
-      </section>
-      <div class="methods">
-        <section class="method" aria-labelledby="http-title">
-          <div class="method-icon"><i class="ph ph-download-simple" aria-hidden="true"></i></div>
-          <h2 id="http-title">HTTP 下载</h2>
-          <p class="description">通过浏览器访问文件直链。</p>
-          <form id="http-form" novalidate>
-            <label for="http-url">文件链接</label>
-            <input id="http-url" type="text" inputmode="url" placeholder="https://example.com/file.zip" autocomplete="off" spellcheck="false" aria-describedby="http-feedback" />
-            <div class="actions">
-              <button class="primary" type="submit"><i class="ph ph-arrow-down" aria-hidden="true"></i>下载文件</button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f7fc">
+  <title>FileTransfer · 下载管理</title>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"><i class="ph ph-lightning" aria-hidden="true"></i></span>FileTransfer</div>
+      <nav aria-label="主导航">
+        <a class="nav-link" href="#downloads" data-page="downloads" aria-current="page"><i class="ph ph-download-simple" aria-hidden="true"></i>下载管理</a>
+        <a class="nav-link" href="#cloud" data-page="cloud"><i class="ph ph-cloud" aria-hidden="true"></i>我的云盘</a>
+      </nav>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <span class="location"><i class="ph ph-squares-four" aria-hidden="true"></i><span id="location-label">下载管理</span></span>
+        <button type="button" class="account" id="login-open"><span class="avatar"><i class="ph ph-user" aria-hidden="true"></i></span>登录</button>
+      </header>
+      <main class="content">
+        <section id="downloads" aria-labelledby="downloads-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <h1 id="downloads-title">下载管理</h1>
+              <p>粘贴文件直链或磁力链接，发起下载。</p>
+              <button type="button" class="button primary" id="new-download"><i class="ph ph-plus" aria-hidden="true"></i>新建下载</button>
             </div>
-            <p id="http-feedback" class="feedback" role="status"></p>
-          </form>
-        </section>
-        <section class="method magnet" aria-labelledby="magnet-title">
-          <div class="method-icon"><i class="ph ph-magnet" aria-hidden="true"></i></div>
-          <h2 id="magnet-title">磁力链接</h2>
-          <p class="description">使用本机的 BitTorrent 客户端。</p>
-          <form id="magnet-form" novalidate>
-            <label for="magnet-url">磁力链接</label>
-            <input id="magnet-url" type="text" inputmode="url" placeholder="magnet:?xt=urn:btih:…" autocomplete="off" spellcheck="false" aria-describedby="magnet-feedback" />
-            <div class="actions">
-              <button class="primary" type="submit"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>打开客户端</button>
-              <button class="secondary" id="copy" type="button"><i class="ph ph-copy" aria-hidden="true"></i>复制</button>
+            <div class="hero-art" aria-hidden="true"><span class="orbit"></span><span class="art-tile"><i class="ph ph-download-simple"></i></span></div>
+          </div>
+
+          <h2 class="section-heading">下载方式</h2>
+          <div class="methods">
+            <section class="method" aria-labelledby="http-title">
+              <div class="method-heading">
+                <span class="method-icon"><i class="ph ph-link" aria-hidden="true"></i></span>
+                <div><h3 id="http-title">HTTP 下载</h3><p>使用浏览器打开文件直链</p></div>
+              </div>
+              <form id="http-form" novalidate>
+                <label for="http-url">文件链接</label>
+                <input id="http-url" type="text" inputmode="url" placeholder="https://example.com/file.zip" autocomplete="off" spellcheck="false" aria-describedby="http-feedback">
+                <div class="actions"><button class="button primary" type="submit"><i class="ph ph-arrow-down" aria-hidden="true"></i>下载文件</button></div>
+                <p id="http-feedback" class="feedback" role="status"></p>
+              </form>
+            </section>
+            <section class="method magnet" aria-labelledby="magnet-title">
+              <div class="method-heading">
+                <span class="method-icon"><i class="ph ph-magnet" aria-hidden="true"></i></span>
+                <div><h3 id="magnet-title">磁力链接</h3><p>交给本机的 BitTorrent 客户端</p></div>
+              </div>
+              <form id="magnet-form" novalidate>
+                <label for="magnet-url">磁力链接</label>
+                <input id="magnet-url" type="text" inputmode="url" placeholder="magnet:?xt=urn:btih:…" autocomplete="off" spellcheck="false" aria-describedby="magnet-feedback">
+                <div class="actions">
+                  <button class="button primary" type="submit"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>打开客户端</button>
+                  <button class="button secondary" id="copy" type="button"><i class="ph ph-copy" aria-hidden="true"></i>复制</button>
+                </div>
+                <p id="magnet-feedback" class="feedback" role="status"></p>
+              </form>
+            </section>
+          </div>
+
+          <section aria-labelledby="history-title">
+            <h2 class="section-heading" id="history-title">下载记录</h2>
+            <div class="records">
+              <table id="history-table" hidden>
+                <thead><tr><th scope="col">下载方式</th><th scope="col">发起时间</th></tr></thead>
+                <tbody id="history-list"></tbody>
+              </table>
+              <div class="empty" id="history-empty"><span class="empty-icon"><i class="ph ph-tray" aria-hidden="true"></i></span><p>暂无下载记录</p></div>
             </div>
-            <p id="magnet-feedback" class="feedback" role="status"></p>
-          </form>
+          </section>
         </section>
-      </div>
-    </main>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+        <section id="cloud" aria-labelledby="cloud-title" hidden>
+          <div class="hero cloud-hero">
+            <div class="hero-copy"><h1 id="cloud-title">我的云盘</h1><p>查看账号中的云端文件。</p></div>
+            <div class="hero-art" aria-hidden="true"><span class="orbit"></span><span class="art-tile"><i class="ph ph-cloud"></i></span></div>
+          </div>
+          <h2 class="section-heading">我的文件</h2>
+          <div class="empty records cloud-empty">
+            <span class="empty-icon"><i class="ph ph-cloud-slash" aria-hidden="true"></i></span>
+            <p>云盘服务暂未接入</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="login-dialog" aria-labelledby="login-title" aria-describedby="login-status">
+    <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="关闭登录" autofocus><i class="ph ph-x" aria-hidden="true"></i></button></form>
+    <span class="method-icon"><i class="ph ph-user-circle" aria-hidden="true"></i></span>
+    <h2 id="login-title">登录 FileTransfer</h2>
+    <p id="login-status" class="login-status"><i class="ph ph-info" aria-hidden="true"></i>账号服务暂未接入</p>
+    <fieldset disabled>
+      <label for="login-account">账号</label>
+      <input id="login-account" autocomplete="username">
+      <label for="login-password">密码</label>
+      <input id="login-password" type="password" autocomplete="current-password">
+      <button class="button primary" type="button">登录</button>
+    </fieldset>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
