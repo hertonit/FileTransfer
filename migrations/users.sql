@@ -1,6 +1,6 @@
 CREATE TABLE users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,
-    password_hash TEXT NOT NULL,
+    password_hash TEXT NOT NULL CHECK
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );

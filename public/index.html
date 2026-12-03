@@ -19,8 +19,13 @@
 
     <div class="workspace">
       <header class="topbar">
-        <span class="location"><i class="ph ph-squares-four" aria-hidden="true"></i><span id="location-label">下载管理</span></span>
         <button type="button" class="account" id="login-open"><span class="avatar"><i class="ph ph-user" aria-hidden="true"></i></span>登录</button>
+        <details class="account-menu" id="account-menu" hidden>
+          <summary class="account"><span class="avatar"><i class="ph ph-user" aria-hidden="true"></i></span><span id="account-name"></span></summary>
+          <div class="account-menu-panel">
+            <button type="button" id="logout"><i class="ph ph-sign-out" aria-hidden="true"></i>退出登录</button>
+          </div>
+        </details>
       </header>
       <main class="content">
         <section id="downloads" aria-labelledby="downloads-title">
@@ -56,8 +61,7 @@
                 <label for="magnet-url">磁力链接</label>
                 <input id="magnet-url" type="text" inputmode="url" placeholder="magnet:?xt=urn:btih:…" autocomplete="off" spellcheck="false" aria-describedby="magnet-feedback">
                 <div class="actions">
-                  <button class="button primary" type="submit"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>打开客户端</button>
-                  <button class="button secondary" id="copy" type="button"><i class="ph ph-copy" aria-hidden="true"></i>复制</button>
+                  <button class="button primary" type="submit"><i class="ph ph-arrow-down" aria-hidden="true"></i>下载文件</button>
                 </div>
                 <p id="magnet-feedback" class="feedback" role="status"></p>
               </form>
@@ -91,18 +95,37 @@
     </div>
   </div>
 
-  <dialog id="login-dialog" aria-labelledby="login-title" aria-describedby="login-status">
-    <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="关闭登录" autofocus><i class="ph ph-x" aria-hidden="true"></i></button></form>
-    <span class="method-icon"><i class="ph ph-user-circle" aria-hidden="true"></i></span>
-    <h2 id="login-title">登录 FileTransfer</h2>
-    <p id="login-status" class="login-status"><i class="ph ph-info" aria-hidden="true"></i>账号服务暂未接入</p>
-    <fieldset disabled>
-      <label for="login-account">账号</label>
-      <input id="login-account" autocomplete="username">
-      <label for="login-password">密码</label>
-      <input id="login-password" type="password" autocomplete="current-password">
-      <button class="button primary" type="button">登录</button>
-    </fieldset>
+  <dialog id="login-dialog" aria-label="登录 FileTransfer">
+    <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="关闭账号弹窗" autofocus><i class="ph ph-x" aria-hidden="true"></i></button></form>
+    <span class="method-icon account-icon" aria-hidden="true"><i class="ph ph-user-circle"></i></span>
+    <div id="login-panel">
+      <form id="login-form" method="post" action="/api/v1/auth/login" novalidate>
+        <input id="login-account" aria-label="用户名" name="username" autocomplete="username" placeholder="请输入用户名" required>
+        <div class="password-field">
+          <input id="login-password" aria-label="密码" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+          <button class="password-toggle" type="button" aria-label="显示密码" aria-controls="login-password" aria-pressed="false"><i class="ph ph-eye" aria-hidden="true"></i></button>
+        </div>
+        <p id="login-result" class="login-result" role="status"></p>
+        <button class="button primary account-submit" type="submit">登录</button>
+      </form>
+      <p class="account-switch">还没有账号？<button type="button" id="register-open">立即注册</button></p>
+    </div>
+    <div id="register-panel" hidden>
+      <form id="register-form" method="post" action="/api/v1/auth/register" novalidate>
+        <input id="register-account" aria-label="用户名" name="username" autocomplete="username" placeholder="请输入用户名" required>
+        <div class="password-field">
+          <input id="register-password" aria-label="密码" name="password" type="password" autocomplete="new-password" placeholder="请输入密码" required>
+          <button class="password-toggle" type="button" aria-label="显示密码" aria-controls="register-password" aria-pressed="false"><i class="ph ph-eye" aria-hidden="true"></i></button>
+        </div>
+        <div class="password-field">
+          <input id="register-confirm" aria-label="确认密码" name="confirmPassword" type="password" autocomplete="new-password" placeholder="请再次输入密码" required>
+          <button class="password-toggle" type="button" aria-label="显示确认密码" aria-controls="register-confirm" aria-pressed="false"><i class="ph ph-eye" aria-hidden="true"></i></button>
+        </div>
+        <p id="register-result" class="login-result" role="status"></p>
+        <button class="button primary account-submit" type="submit">注册</button>
+      </form>
+      <p class="account-switch">已有账号？<button type="button" id="back-to-login">返回登录</button></p>
+    </div>
   </dialog>
   <script type="module" src="/src/main.js"></script>
 </body>
