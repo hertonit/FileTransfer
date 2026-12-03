@@ -44,6 +44,13 @@ func Login(cx *gin.Context, db *sql.DB) {
 		return
 	}
 
+	Jwt, err := JwtCookie(cx, request.Username)
+	if err != nil {
+		cx.JSON(http.StatusInternalServerError, gin.H{"error": "注册失败，请稍后重试"})
+		return
+	}
+	
+	cx.SetCookie("access_token", Jwt, 24*60*60, "/", "", true, true)
 	cx.JSON(http.StatusOK, gin.H{"message": "登录成功"})
 }
 

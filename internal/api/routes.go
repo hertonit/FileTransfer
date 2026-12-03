@@ -6,6 +6,11 @@ import (
 	// "log"
 )
 
+func RootMiddleWare(r *gin.RouterGroup){
+	r.Use(func(c *gin.Context){
+		JWTVerifyMiddle(c)
+	})
+}
 
 func AddGroup(engine *gin.Engine, db *sql.DB) {
 	Auth(engine, db)

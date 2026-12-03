@@ -141,12 +141,30 @@ const loginResult = document.querySelector('#login-result');
 const registerOpen = document.querySelector('#register-open');
 const backToLogin = document.querySelector('#back-to-login');
 
+let accountRevision = 0;
+
 function showAccount(username) {
+  accountRevision += 1;
   accountName.textContent = username;
   accountName.title = username;
   accountMenu.open = false;
   accountMenu.hidden = !username;
   loginOpen.hidden = Boolean(username);
+}
+
+async function restoreAccount() {
+  const revision = accountRevision;
+  try {
+    const response = await fetch('/api/v1/auth/me', { cache: 'no-store' });
+    if (!response.ok) return;
+
+    const result = await response.json();
+    if (accountRevision === revision && typeof result?.username === 'string' && result.username) {
+      showAccount(result.username);
+    }
+  } catch {
+    // The page keeps its current account display if the session check fails.
+  }
 }
 
 document.querySelector('#logout').addEventListener('click', () => {
@@ -292,3 +310,4 @@ backToLogin.addEventListener('click', () => {
 
 renderPage();
 renderHistory();
+restoreAccount();
